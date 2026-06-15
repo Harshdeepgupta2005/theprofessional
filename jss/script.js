@@ -15,6 +15,72 @@ document.addEventListener("DOMContentLoaded", () => {
       window.location.reload();
     }
   });
+
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileLinks = document.querySelectorAll('.mobile-link');
+
+  if (hamburgerBtn && mobileMenu) {
+    // Toggle menu open/close
+    hamburgerBtn.addEventListener('click', function () {
+      hamburgerBtn.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+      hamburgerBtn.setAttribute('aria-expanded', mobileMenu.classList.contains('open'));
+    });
+
+    // Close menu when a link is clicked
+    mobileLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        hamburgerBtn.classList.remove('active');
+        mobileMenu.classList.remove('open');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // --- Device Detection for Email & WhatsApp Buttons ---
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+  // Email Buttons Handler
+  const emailButtons = document.querySelectorAll('a[href^="mailto:"]');
+  emailButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      let email = 'team@theprofessional.org.in';
+      const hrefMatch = btn.getAttribute('href').match(/mailto:([^?]+)/);
+      if (hrefMatch && hrefMatch[1]) {
+        email = hrefMatch[1];
+      }
+      
+      if (isMobile) {
+        window.location.href = `mailto:${email}`;
+      } else {
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}`;
+        window.open(gmailUrl, '_blank');
+      }
+    });
+  });
+
+  // WhatsApp Buttons Handler
+  const waButtons = document.querySelectorAll('a[href*="wa.me"], .btn-whatsapp, .fab-whatsapp');
+  waButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      let phone = '919340614006';
+      const href = btn.getAttribute('href');
+      if (href && href.includes('wa.me/')) {
+        phone = href.split('wa.me/')[1].split('?')[0];
+      }
+
+      if (isMobile) {
+        window.location.href = `https://wa.me/${phone}`;
+      } else {
+        const waWebUrl = `https://web.whatsapp.com/send?phone=${phone}`;
+        window.open(waWebUrl, '_blank');
+      }
+    });
+  });
+
   // 2. Guard Clause: Safely exit if the form elements are missing on the current page
   if (!form || !nameInput || !phoneInput || !emailInput || !messageInput || !submitBtn) {
     return;
@@ -115,24 +181,4 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-
-  const hamburgerBtn = document.getElementById('hamburgerBtn');
-  const mobileMenu = document.getElementById('mobileMenu');
-  const mobileLinks = document.querySelectorAll('.mobile-link');
-
-  // Toggle menu open/close
-  hamburgerBtn.addEventListener('click', function () {
-    hamburgerBtn.classList.toggle('active');
-    mobileMenu.classList.toggle('open');
-    hamburgerBtn.setAttribute('aria-expanded', mobileMenu.classList.contains('open'));
-  });
-
-  // Close menu when a link is clicked
-  mobileLinks.forEach(function (link) {
-    link.addEventListener('click', function () {
-      hamburgerBtn.classList.remove('active');
-      mobileMenu.classList.remove('open');
-      hamburgerBtn.setAttribute('aria-expanded', 'false');
-    });
-  });
 });
