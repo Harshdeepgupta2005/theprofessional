@@ -22,24 +22,25 @@
   /* HERO — key fix for empty space */
   .hero {
     min-height: auto;
-    padding-bottom: 60px;
+    padding-bottom: 24px;
   }
 
   .hero-inner {
     grid-template-columns: 1fr;
-    padding: 100px 32px 60px;
-    gap: 48px;
+    padding: 72px 24px 56px;
+    gap: 36px;
   }
   .hero-card {
-    max-width: 380px;
-    margin: 0 auto;
+    max-width: 520px;
+    margin: 0;
   }
   .hero-title {
-    font-size: clamp(32px, 5vw, 50px);
+    font-size: clamp(34px, 6vw, 52px);
   }
   .hero-subtitle {
     max-width: 100%;
   }
+  .hero-stats { max-width: 100%; }
 
   .about-grid,
   .contact-grid,
@@ -89,6 +90,7 @@
   body {
     padding-top: 70px;
   }
+  html { scroll-padding-top: 84px; }
   .marquee-bar {
     display: none;
   }
@@ -106,6 +108,7 @@
     width: 110px;
     min-width: 110px;
   }
+  .contact-panel { grid-template-columns: 1fr; }
 }
 
 /* ==========================================
@@ -139,40 +142,43 @@
     padding-bottom: 0;
   }
   .hero-inner {
-    padding: 90px 20px 50px;
-    gap: 36px;
+    padding: 52px 20px 42px;
+    gap: 28px;
   }
   .hero-eyebrow {
     font-size: 10px;
     letter-spacing: 2px;
-    margin-bottom: 18px;
-  }
-  .hero-title {
-    font-size: 32px;
     margin-bottom: 16px;
   }
+  .hero-title {
+    font-size: 36px;
+    margin-bottom: 16px;
+  }
+  .hero-title em { font-size: 24px; margin-top: 8px; }
   .hero-subtitle {
     font-size: 15px;
-    margin-bottom: 28px;
+    margin-bottom: 26px;
+    line-height: 1.75;
   }
   .hero-actions {
     flex-direction: column;
     gap: 12px;
+    align-items: stretch;
   }
   .btn-primary,
   .btn-secondary {
     width: 100%;
     text-align: center;
-    padding: 14px 24px;
+    padding: 14px 20px;
   }
   .hero-stats {
-    gap: 0;
-    justify-content: space-between;
-    margin-top: 36px;
-    padding-top: 28px;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 28px;
+    padding-top: 22px;
   }
   .stat-num {
-    font-size: 26px;
+    font-size: 24px;
   }
   .stat-label {
     font-size: 10px;
@@ -181,17 +187,13 @@
     max-width: 100%;
     padding: 24px;
   }
-  .hero-card-photo {
-    max-height: 280px;
-    width: auto;
-    margin: 0 auto 20px;
-  }
+  .hero-profile-mark { width: 60px; height: 60px; }
   .hero-card-name {
-    font-size: 18px;
+    font-size: 26px;
   }
   .cred-badge {
     font-size: 10px;
-    padding: 3px 8px;
+    padding: 5px 8px;
   }
 
   /* GRIDS */
@@ -273,14 +275,9 @@
 
   /* HERO */
   .hero-title {
-    font-size: 28px;
+    font-size: 32px;
   }
-  .hero-card-photo {
-    max-height: 220px;
-  }
-  .hero-stats {
-    gap: 0;
-  }
+  .hero-card-top { align-items: flex-start; flex-direction: column; }
   .stat-num {
     font-size: 22px;
   }
@@ -327,10 +324,6 @@
   .hero-card {
     padding: 24px;
   }
-  .hero-card-photo {
-    aspect-ratio: 3/4;
-    object-position: center center;
-  }
   .section-inner {
     padding: 80px 24px;
   }
@@ -354,9 +347,5 @@
   }
   .hero-card {
     padding: 40px;
-  }
-  .hero-card-photo {
-    aspect-ratio: 3/4;
-    object-position: center center;
   }
 }
